@@ -53,6 +53,47 @@ OPTION_ALIAS = {
     "格琳喵": "格林喵的委托",
 }
 
+# 异位属性 -> 卡池角色选项颜色（smartsheet option style）
+ATTRIBUTE_STYLE = {
+    "物理": 9,
+    "浊刻": 13,
+    "冷凝": 14,
+    "燃烧": 18,
+    "电导": 23,
+    "酸蚀": 25,
+    "源谐": 27,
+}
+
+# 已知人形 -> 异位属性；新增角色必须补全，否则选项颜色无法确定
+CHARACTER_ATTRIBUTE = {
+    "针": "物理", "代理人": "浊刻", "阿斯缇亚": "物理", "克莱妲": "浊刻",
+    "芙铃": "酸蚀", "米蒂尔": "浊刻", "索普": "燃烧", "OTs-14": "源谐",
+    "六分仪": "电导", "夏安": "物理", "罗蕾莱": "燃烧", "樱花": "燃烧",
+    "海伦": "冷凝", "托洛洛": "浊刻", "黛烟": "物理", "塞布丽娜": "浊刻",
+    "桑朵莱希": "燃烧", "琼玖": "燃烧", "莱娜": "电导", "莫辛纳甘": "电导",
+    "绛雨": "电导", "佩里缇亚": "酸蚀", "玛绮朵": "冷凝", "乌尔丽德": "物理",
+    "索米": "冷凝", "杜莎妮": "冷凝", "朝晖": "浊刻", "可露凯": "酸蚀",
+    "米什缇": "酸蚀", "维克托": "燃烧", "比悠卡": "电导", "安朵丝": "电导",
+    "春田": "浊刻", "佩莉": "燃烧", "秋桦": "燃烧", "幼熙": "物理",
+    "妮基塔": "浊刻", "莱娅": "电导", "洛贝拉": "冷凝", "莱妮": "物理",
+    "芙洛伦": "浊刻", "琳德": "酸蚀", "埃芙": "冷凝", "威玛西娜": "物理",
+    "刘易斯": "燃烧", "翡图萨": "酸蚀", "贝丝蒂": "酸蚀", "刘莳": "浊刻",
+    "维尔德": "酸蚀", "伊格蕾塔": "冷凝", "希丽雅": "燃烧", "卡萝": "燃烧",
+    "破坏者": "冷凝",
+}
+
+# 复刻A规则从该日期起生效：固定为「往前数第3个有限定UP的版本」的限定UP角色
+A_RULE_START = "2024-08-06"
+
+
+def attributes_of(names: list[str]) -> list[str]:
+    out = []
+    for name in names:
+        attr = CHARACTER_ATTRIBUTE.get(name, "")
+        if attr and attr not in out:
+            out.append(attr)
+    return out
+
 
 # --------------------------------------------------------------------------- #
 # 通用解析
@@ -311,6 +352,16 @@ def build(only_versions: set[str] | None = None):
     videos = load_videos()
     articles = version_articles()
 
+    # 预先求出每个版本的限定UP角色，用于复刻A规则
+    up_by_version: list[str] = []
+    for _, _, text in articles:
+        banners = banner_characters(text)
+        if banners:
+            up_by_version.append(banners[0])
+        else:
+            chars = new_characters(text)
+            up_by_version.append(chars[0] if chars else "")
+
     pool_records, event_records = [], []
 
     for idx, (date, path, text) in enumerate(articles):
@@ -331,22 +382,29 @@ def build(only_versions: set[str] | None = None):
             up_name = up[0] if up else ""
             reruns = []
 
-        # 角色卡池：1 个 UP + 首个复刻为 A + 其余复刻为 B
+        # 复刻A固定为「往前数第3个有限定UP的版本」的限定UP角色；其余复刻为B
+        expected_a = ""
+        if ds >= A_RULE_START and idx >= 3:
+            expected_a = up_by_version[idx - 3]
+        a_name = expected_a if expected_a in reruns else (reruns[0] if reruns else "")
+
         overview = find_pool_overview(dyns, banners, lo, hi) if banners else link
         pool_records.append({
             "开始日期": ds,
             "卡池类型": "限定UP",
             "卡池角色": [up_name] if up_name else [],
+            "角色属性": attributes_of([up_name]) if up_name else [],
             "B站动态": overview,
             "预告视频": find_preview_video(videos, date),
             "角色PV": find_char_pv(videos, up_name) if up_name else "",
             "备注": "",
         })
-        for i, name in enumerate(reruns):
+        for name in reruns:
             pool_records.append({
                 "开始日期": ds,
-                "卡池类型": "限定复刻A" if i == 0 else "限定复刻B",
+                "卡池类型": "限定复刻A" if name == a_name else "限定复刻B",
                 "卡池角色": [name],
+                "角色属性": attributes_of([name]),
                 "B站动态": find_rerun_link(dyns, name, lo, hi) or overview,
                 "预告视频": "",
                 "角色PV": "",
@@ -425,8 +483,22 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "角色卡池排期.json", "角色卡池排期", SHEET_POOL, pools)
     write_json(out / "活动排期.json", "活动排期", SHEET_EVENT, events)
+
+    attrs = {
+        "generated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
+        "attribute_style": ATTRIBUTE_STYLE,
+        "characters": {
+            name: {"attribute": attr, "style": ATTRIBUTE_STYLE[attr]}
+            for name, attr in sorted(CHARACTER_ATTRIBUTE.items())
+        },
+    }
+    (out / "角色属性.json").write_text(
+        json.dumps(attrs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
     print(f"已生成 {out/'角色卡池排期.json'}（{len(pools)} 条）")
     print(f"已生成 {out/'活动排期.json'}（{len(events)} 条）")
+    print(f"已生成 {out/'角色属性.json'}（{len(CHARACTER_ATTRIBUTE)} 个角色）")
 
 
 if __name__ == "__main__":

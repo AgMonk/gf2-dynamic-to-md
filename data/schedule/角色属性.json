@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-06 00:58:48",
+  "attribute_style": {
+    "物理": 9,
+    "浊刻": 13,
+    "冷凝": 14,
+    "燃烧": 18,
+    "电导": 23,
+    "酸蚀": 25,
+    "源谐": 27
+  },
+  "characters": {
+    "OTs-14": {
+      "attribute": "源谐",
+      "style": 27
+    },
+    "乌尔丽德": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "代理人": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "伊格蕾塔": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "佩莉": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "佩里缇亚": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "克莱妲": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "六分仪": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "刘易斯": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "刘莳": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "卡萝": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "可露凯": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "埃芙": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "塞布丽娜": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "夏安": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "妮基塔": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "威玛西娜": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "安朵丝": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "希丽雅": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "幼熙": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "托洛洛": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "春田": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "朝晖": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "杜莎妮": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "桑朵莱希": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "樱花": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "比悠卡": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "洛贝拉": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "海伦": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "玛绮朵": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "琳德": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "琼玖": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "破坏者": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "秋桦": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "米什缇": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "米蒂尔": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "索普": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "索米": {
+      "attribute": "冷凝",
+      "style": 14
+    },
+    "绛雨": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "维克托": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "维尔德": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "罗蕾莱": {
+      "attribute": "燃烧",
+      "style": 18
+    },
+    "翡图萨": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "芙洛伦": {
+      "attribute": "浊刻",
+      "style": 13
+    },
+    "芙铃": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "莫辛纳甘": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "莱妮": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "莱娅": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "莱娜": {
+      "attribute": "电导",
+      "style": 23
+    },
+    "贝丝蒂": {
+      "attribute": "酸蚀",
+      "style": 25
+    },
+    "针": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "阿斯缇亚": {
+      "attribute": "物理",
+      "style": 9
+    },
+    "黛烟": {
+      "attribute": "物理",
+      "style": 9
+    }
+  }
+}
