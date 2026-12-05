@@ -75,7 +75,7 @@ JSON 顶层含 `sheet`、`file_id`、`sheet_id`、`generated_at`、`records`；`
 | 酸蚀 | 25 |
 | 源谐 | 27 |
 
-新增角色时先在 `scripts/sync_schedule.py` 的 `CHARACTER_ATTRIBUTE` 补属性，再同步选项颜色。修改颜色用 `smartsheet.update_fields`，且必须回传**完整的 options 数组**（含 id/text/style），否则未回传的选项会被删除。
+新增角色时先在 `scripts/sync_schedule.py` 的 `CHARACTER_ATTRIBUTE` 补属性，再同步选项颜色。修改颜色用 `smartsheet.update_fields`，且必须回传**完整的 options 数组**（含 id/text/style），否则未回传的选项会被删除；调用时还必须显式传 `field_type: "select"`，否则报 `400001 unsupported field_type: ''`。
 
 ### 活动排期
 
@@ -84,7 +84,7 @@ JSON 顶层含 `sheet`、`file_id`、`sheet_id`、`generated_at`、`records`；`
 - `开始日期`：版本维护当天 00:00
 - `结束日期指定`：留空。公式自动为开始 +21 天
 - `维护公告`：该版本更新公告的 opus 链接
-- `活动PV`：`data/视频.md` 中标题含活动名的「活动PV」
+- `活动PV`：`data/视频.md` 中标题含活动名的「活动PV」。注意章节后缀是 `main()` 里 `fix_chapter_pairs` 事后补的，PV 匹配必须放在补后缀之后按最终活动名重算；否则上下篇会都匹配到同一支 PV。同名多章节时：上篇的 PV 标题通常不带「上篇」，应先找无章节后缀的 PV，下篇找标题带「下篇」的 PV
 - `小游戏`：公告里的「限时玩法/活动玩法」+ 版本开启动态里的限时活动，按表格已有选项匹配
 - `小活动`：版本开启动态「限时活动【…】陆续上线」中的活动，按选项匹配
 - `签到活动`：版本开启动态/公告里的签到活动；通用七日签到记为「战前补给」
