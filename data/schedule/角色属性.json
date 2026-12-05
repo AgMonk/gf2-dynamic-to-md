@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 00:58:48",
+  "generated_at": "2026-12-06 01:02:37",
   "attribute_style": {
     "物理": 9,
     "浊刻": 13,
@@ -51,8 +51,8 @@
       "style": 13
     },
     "卡萝": {
-      "attribute": "燃烧",
-      "style": 18
+      "attribute": "电导",
+      "style": 23
     },
     "可露凯": {
       "attribute": "酸蚀",
