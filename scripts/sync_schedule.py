@@ -266,13 +266,28 @@ def find_pool_overview(dyns: list[dict], names: list[str], lo: datetime, hi: dat
 
 
 def find_activity_pv(videos: list[dict], activity: str) -> str:
-    base = re.sub(r"-(?:上|下|初|承)篇.*$", "", activity)
-    for v in videos:
-        if v["type"] != "活动PV":
-            continue
-        if activity in v["title"] or (base and base in v["title"]):
+    base = re.sub(r"[-·]?(?:上|下|初|承)篇.*$", "", activity)
+    m = re.search(r"[-·]?(上|下|初|承)篇", activity)
+    chapter = m.group(1) if m else ""
+
+    cands = [
+        v for v in videos
+        if v["type"] == "活动PV" and (activity in v["title"] or (base and base in v["title"]))
+    ]
+    # 1) 活动全名精确命中
+    for v in cands:
+        if activity in v["title"]:
             return v["link"]
-    return ""
+    # 2) 同名多章节：优先匹配同章节（上篇PV通常标题不带章节后缀）
+    if chapter:
+        for v in cands:
+            if f"{chapter}篇" in v["title"]:
+                return v["link"]
+        if chapter == "上":
+            for v in cands:
+                if not re.search(r"[上下初承]篇", v["title"]):
+                    return v["link"]
+    return cands[0]["link"] if cands else ""
 
 
 def find_char_pv(videos: list[dict], name: str) -> str:
@@ -478,6 +493,10 @@ def main():
     only = {v.strip() for v in args.versions.split(",") if v.strip()} or None
     pools, events = build(only)
     fix_chapter_pairs(events)
+    # 章节后缀是事后补的，活动PV需要按补全后的名称重新匹配
+    videos = load_videos()
+    for event in events:
+        event["活动PV"] = find_activity_pv(videos, event["活动名称"])
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
