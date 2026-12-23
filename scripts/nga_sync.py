@@ -172,6 +172,7 @@ def generate_body(year: int, data: dict, floors: dict, tid: int, is_latest: bool
 def main():
     state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     tid = state["tid"]
+    state.setdefault("floors", {})
 
     # 读取所有年份文件
     year_files = sorted(
