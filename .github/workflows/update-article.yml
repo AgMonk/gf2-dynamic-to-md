@@ -33,6 +33,10 @@ jobs:
       - name: 增量更新专栏
         run: python scripts/update.py article
 
+      # 基于最新动态/视频 md 重新生成按年份分组的角色卡池排期 JSON
+      - name: 生成角色卡池排期 JSON（按年份）
+        run: python scripts/build_character.py
+
       - name: 提交并推送
         if: always()
         run: |
@@ -42,6 +46,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "无数据变更，跳过提交"
           else
-            git commit -m "chore: 每周更新专栏数据"
+            git commit -m "chore: 每周更新专栏数据与角色排期JSON"
             git push
           fi

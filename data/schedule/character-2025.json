@@ -1,0 +1,587 @@
+{
+  "year": 2025,
+  "totalPools": 52,
+  "limitedUpCount": 16,
+  "records": [
+    {
+      "characters": [
+        "秋桦"
+      ],
+      "startDate": "2025-01-21",
+      "endDate": "2025-02-11",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1023715758642823200",
+      "characterPV": "https://www.bilibili.com/video/BV1txcqeyEHs",
+      "previewVideo": "https://www.bilibili.com/video/BV13BwJeiEAq"
+    },
+    {
+      "characters": [
+        "安朵丝"
+      ],
+      "startDate": "2025-01-21",
+      "endDate": "2025-02-11",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1024086848104824836",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "米什缇"
+      ],
+      "startDate": "2025-01-21",
+      "endDate": "2025-02-11",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1024094579042811904",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "幼熙"
+      ],
+      "startDate": "2025-02-11",
+      "endDate": "2025-03-04",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1031879638934093845",
+      "characterPV": "https://www.bilibili.com/video/BV1dhN7eVEKw",
+      "previewVideo": "https://www.bilibili.com/video/BV12iN3e1E9h"
+    },
+    {
+      "characters": [
+        "春田"
+      ],
+      "startDate": "2025-02-11",
+      "endDate": "2025-03-04",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1031895100806922241",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "黛烟"
+      ],
+      "startDate": "2025-02-11",
+      "endDate": "2025-03-04",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1031902831737569285",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "妮基塔"
+      ],
+      "startDate": "2025-03-04",
+      "endDate": "2025-03-25",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1039309073362714641",
+      "characterPV": "https://www.bilibili.com/video/BV1vqPLeBERG",
+      "previewVideo": "https://www.bilibili.com/video/BV1mC93YDEFi"
+    },
+    {
+      "characters": [
+        "佩莉"
+      ],
+      "startDate": "2025-03-04",
+      "endDate": "2025-03-25",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1039680158542331908",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "可露凯"
+      ],
+      "startDate": "2025-03-04",
+      "endDate": "2025-03-25",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1039687889505484817",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "莱娅"
+      ],
+      "startDate": "2025-03-25",
+      "endDate": "2025-04-15",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1046730776868028419",
+      "previewVideo": "https://www.bilibili.com/video/BV1W4Q8YtEs3",
+      "characterPV": "https://www.bilibili.com/video/BV1jwQrY5Ewb"
+    },
+    {
+      "characters": [
+        "秋桦"
+      ],
+      "startDate": "2025-03-25",
+      "endDate": "2025-04-15",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1046738507768266754",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "杜莎妮"
+      ],
+      "startDate": "2025-03-25",
+      "endDate": "2025-04-15",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1046746238732468246",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "维克托",
+        "比悠卡",
+        "安朵丝",
+        "莱娜"
+      ],
+      "startDate": "2025-03-25",
+      "endDate": "2025-05-06",
+      "poolType": "自选UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1046753969677795353",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "洛贝拉"
+      ],
+      "startDate": "2025-04-15",
+      "endDate": "2025-05-06",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1054902381620232195",
+      "previewVideo": "https://www.bilibili.com/video/BV1W4Q8YtEs3",
+      "characterPV": "https://www.bilibili.com/video/BV1thdbY6EcK"
+    },
+    {
+      "characters": [
+        "幼熙"
+      ],
+      "startDate": "2025-04-15",
+      "endDate": "2025-05-06",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1056757807508881410",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "索米"
+      ],
+      "startDate": "2025-04-15",
+      "endDate": "2025-05-06",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1057128892651798530",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "莱妮"
+      ],
+      "startDate": "2025-05-06",
+      "endDate": "2025-05-27",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1063066255494217737",
+      "characterPV": "https://www.bilibili.com/video/BV1gMG1zZEmH",
+      "previewVideo": "https://www.bilibili.com/video/BV1m8GhzjEB2"
+    },
+    {
+      "characters": [
+        "妮基塔"
+      ],
+      "startDate": "2025-05-06",
+      "endDate": "2025-05-27",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1064550596177035271",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "乌尔丽德"
+      ],
+      "startDate": "2025-05-06",
+      "endDate": "2025-05-27",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1064921681356652549",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "芙洛伦"
+      ],
+      "startDate": "2025-05-27",
+      "endDate": "2025-06-17",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1070851313162518545",
+      "characterPV": "https://www.bilibili.com/video/BV1ytJBzjE2o",
+      "previewVideo": "https://www.bilibili.com/video/BV1BHjnz2EmH"
+    },
+    {
+      "characters": [
+        "莱娅"
+      ],
+      "startDate": "2025-05-27",
+      "endDate": "2025-06-17",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1072714470021660680",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "春田"
+      ],
+      "startDate": "2025-05-27",
+      "endDate": "2025-06-17",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1072343384801148951",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "琳德"
+      ],
+      "startDate": "2025-06-17",
+      "endDate": "2025-07-08",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1078644101852692481",
+      "characterPV": "https://www.bilibili.com/video/BV1iEMJznEKw",
+      "previewVideo": "https://www.bilibili.com/video/BV1u9Muz2EBU"
+    },
+    {
+      "characters": [
+        "洛贝拉"
+      ],
+      "startDate": "2025-06-17",
+      "endDate": "2025-07-08",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1080136173509148692",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "米什缇"
+      ],
+      "startDate": "2025-06-17",
+      "endDate": "2025-07-08",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1080507258636337156",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "埃芙"
+      ],
+      "startDate": "2025-07-08",
+      "endDate": "2025-07-29",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1086436890507214868",
+      "previewVideo": "https://www.bilibili.com/video/BV1NogQzaEFw",
+      "characterPV": "https://www.bilibili.com/video/BV18NgQzTEJn"
+    },
+    {
+      "characters": [
+        "莱妮"
+      ],
+      "startDate": "2025-07-08",
+      "endDate": "2025-07-29",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1088307778287566918",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "比悠卡"
+      ],
+      "startDate": "2025-07-08",
+      "endDate": "2025-07-29",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1088315509197242374",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "威玛西娜"
+      ],
+      "startDate": "2025-07-29",
+      "endDate": "2025-08-26",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1094608495265710131",
+      "previewVideo": "https://www.bilibili.com/video/BV1NogQzaEFw",
+      "characterPV": "https://www.bilibili.com/video/BV1Ja8Fz4Esr"
+    },
+    {
+      "characters": [
+        "芙洛伦"
+      ],
+      "startDate": "2025-07-29",
+      "endDate": "2025-08-26",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1095729481741500439",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "安朵丝"
+      ],
+      "startDate": "2025-07-29",
+      "endDate": "2025-08-26",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1095737212716187655",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "绛雨"
+      ],
+      "startDate": "2025-08-26",
+      "endDate": "2025-09-09",
+      "poolType": "特别复刻",
+      "bilibiliPost": "https://www.bilibili.com/opus/1103166647149002759",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "维克托"
+      ],
+      "startDate": "2025-08-26",
+      "endDate": "2025-09-09",
+      "poolType": "特别复刻",
+      "bilibiliPost": "https://www.bilibili.com/opus/1106112135697530884",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "刘易斯"
+      ],
+      "startDate": "2025-09-09",
+      "endDate": "2025-09-30",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1109822987471683585",
+      "characterPV": "https://www.bilibili.com/video/BV11za1zKEyY",
+      "previewVideo": "https://www.bilibili.com/video/BV1xKaBz1EcV"
+    },
+    {
+      "characters": [
+        "琳德"
+      ],
+      "startDate": "2025-09-09",
+      "endDate": "2025-09-30",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1111315059090391047",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "佩莉"
+      ],
+      "startDate": "2025-09-09",
+      "endDate": "2025-09-30",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1111686144254279686",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "海伦"
+      ],
+      "startDate": "2025-09-30",
+      "endDate": "2025-10-21",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1117623507052658695",
+      "characterPV": "https://www.bilibili.com/video/BV18KJRziEge",
+      "previewVideo": "https://www.bilibili.com/video/BV1eCnJz7Eeg"
+    },
+    {
+      "characters": [
+        "埃芙"
+      ],
+      "startDate": "2025-09-30",
+      "endDate": "2025-10-21",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1119471201975009284",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "乌尔丽德"
+      ],
+      "startDate": "2025-09-30",
+      "endDate": "2025-10-21",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1119842287147286565",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "翡图萨"
+      ],
+      "startDate": "2025-10-21",
+      "endDate": "2025-11-11",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1125408564788068353",
+      "characterPV": "https://www.bilibili.com/video/BV1oi4izmE97",
+      "previewVideo": "https://www.bilibili.com/video/BV1WfWszpEBy"
+    },
+    {
+      "characters": [
+        "威玛西娜"
+      ],
+      "startDate": "2025-10-21",
+      "endDate": "2025-11-11",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1127256259724050438",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "秋桦"
+      ],
+      "startDate": "2025-10-21",
+      "endDate": "2025-11-11",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1126892905441525783",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "樱花"
+      ],
+      "startDate": "2025-11-11",
+      "endDate": "2025-12-02",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1133201353444687878",
+      "characterPV": "https://www.bilibili.com/video/BV1oK1xBVEVH",
+      "previewVideo": "https://www.bilibili.com/video/BV1T12gBxEdJ"
+    },
+    {
+      "characters": [
+        "刘易斯"
+      ],
+      "startDate": "2025-11-11",
+      "endDate": "2025-12-02",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1134685694127505412",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "幼熙"
+      ],
+      "startDate": "2025-11-11",
+      "endDate": "2025-12-02",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1135056779298734104",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "罗蕾莱"
+      ],
+      "startDate": "2025-12-02",
+      "endDate": "2025-12-23",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1141357496349229065",
+      "previewVideo": "https://www.bilibili.com/video/BV14VU4BuEKp",
+      "characterPV": "https://www.bilibili.com/video/BV1wvUWBtESC"
+    },
+    {
+      "characters": [
+        "海伦"
+      ],
+      "startDate": "2025-12-02",
+      "endDate": "2025-12-23",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1142857298934235141",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "妮基塔"
+      ],
+      "startDate": "2025-12-02",
+      "endDate": "2025-12-23",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1143228384044646408",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "可露凯",
+        "春田",
+        "安朵丝",
+        "维克托",
+        "玛绮朵",
+        "索米"
+      ],
+      "startDate": "2025-12-02",
+      "endDate": "2026-01-13",
+      "poolType": "自选UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1141357496349229065",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "夏安"
+      ],
+      "startDate": "2025-12-23",
+      "endDate": "2026-01-13",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1149150284966002692",
+      "previewVideo": "https://www.bilibili.com/video/BV14VU4BuEKp",
+      "characterPV": "https://www.bilibili.com/video/BV1hJqhBhEdk"
+    },
+    {
+      "characters": [
+        "翡图萨"
+      ],
+      "startDate": "2025-12-23",
+      "endDate": "2026-01-13",
+      "poolType": "限定复刻A",
+      "bilibiliPost": "https://www.bilibili.com/opus/1150634625662451719",
+      "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [
+        "莱妮"
+      ],
+      "startDate": "2025-12-23",
+      "endDate": "2026-01-13",
+      "poolType": "限定复刻B",
+      "bilibiliPost": "https://www.bilibili.com/opus/1150642356645527561",
+      "previewVideo": "",
+      "characterPV": ""
+    }
+  ]
+}

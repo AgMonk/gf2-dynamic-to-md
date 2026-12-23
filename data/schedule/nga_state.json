@@ -1,0 +1,23 @@
+{
+  "tid": 48160245,
+  "fid": -993945,
+  "mainPid": 0,
+  "floors": {
+    "2024": {
+      "pid": 891752124,
+      "contentHash": "099f6b12e6737be0f165ef11faa19af4",
+      "postedAt": "2026-12-23"
+    },
+    "2025": {
+      "pid": 891755878,
+      "contentHash": "032cec29be5e74a49ef1ec5fe7a9522d",
+      "postedAt": "2026-12-23"
+    },
+    "2026": {
+      "pid": 0,
+      "contentHash": "82e5cdef505db3fe963e69477c91fbdd",
+      "postedAt": "2026-12-23"
+    }
+  },
+  "lastActionAt": "2026-12-23T09:09:40.110Z"
+}
