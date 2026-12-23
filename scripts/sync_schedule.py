@@ -39,7 +39,7 @@ GAME_OPTIONS = [
     "妄想大冒险", "同调演练", "记忆拼图", "观光火车", "方糖喵咖馆", "抢购战略",
     "火线突围(吸血鬼Like)", "逃离废墟(是男上)", "开拓之路(大富翁)", "超心选速递",
     "遗珍回收(肉鸽)", "强袭演绎(妮姬Like)", "异维探渊(云图)", "水花擂台(竞女)",
-    "极速闪击(暴力摩托)", "律动节拍",
+    "极速闪击(暴力摩托)", "律动节拍", "燃力运动",
 ]
 SUB_EVENT_OPTIONS = [
     "迭代回廊", "拓界征途", "织愿之扉", "无尽映射", "险境挖掘", "格林喵的委托",
@@ -79,7 +79,7 @@ CHARACTER_ATTRIBUTE = {
     "芙洛伦": "浊刻", "琳德": "酸蚀", "埃芙": "冷凝", "威玛西娜": "物理",
     "刘易斯": "燃烧", "翡图萨": "酸蚀", "贝丝蒂": "酸蚀", "刘莳": "浊刻",
     "维尔德": "酸蚀", "伊格蕾塔": "冷凝", "希丽雅": "燃烧", "卡萝": "电导",
-    "破坏者": "冷凝",
+    "破坏者": "冷凝", "莉丝贝特": "物理", "江小爱": "电导",
 }
 
 # 复刻A规则从该日期起生效：固定为「往前数第3个有限定UP的版本」的限定UP角色
@@ -174,7 +174,14 @@ def activity_name(text: str) -> str:
                 r"(?:全新|新增)活动【([^】]+)】"):
         m = re.search(pat, body) or re.search(pat, text)
         if m:
-            return m.group(1).strip()
+            name = m.group(1).strip()
+            # 公告写成「【天命终轨】上篇」时，活动名需带章节后缀
+            if not name.endswith(("上篇", "下篇")):
+                tail = (re.search(re.escape(f"【{name}】") + r"\s*(上|下)篇", body)
+                        or re.search(re.escape(f"【{name}】") + r"\s*(上|下)篇", text))
+                if tail:
+                    name = f"{name}-{tail.group(1)}篇"
+            return name
     return ""
 
 
@@ -260,7 +267,7 @@ def find_pool_overview(dyns: list[dict], names: list[str], lo: datetime, hi: dat
     for d in sorted(dyns, key=lambda x: x["reg"], reverse=True):
         if not in_window(d["reg"], lo, hi):
             continue
-        if "【定向采购】活动" in d["text"] and all(n in d["text"] for n in names):
+        if "【定向采购】" in d["text"] and all(n in d["text"] for n in names):
             return d["link"]
     return ""
 
@@ -322,6 +329,22 @@ def find_unlock_dynamic(dyns: list[dict], version: datetime) -> str:
         if in_window(d["reg"], lo, hi) and "已正式开放" in d["text"]:
             return d["text"]
     return ""
+
+
+def find_preview_dynamic(dyns: list[dict], version: datetime) -> str:
+    """版本开启前的「主题活动开启预告」动态，含本期限时玩法清单。"""
+    lo = version - timedelta(days=7)
+    hi = version + timedelta(days=1)
+    for d in sorted(dyns, key=lambda x: x["reg"], reverse=True):
+        if in_window(d["reg"], lo, hi) and d["type"] == "主题活动开启预告":
+            return d["text"]
+    return ""
+
+
+def preview_play_items(text: str) -> list[str]:
+    """取「✦限时玩法」之后本期的玩法名（忽略后续版本才开放的部分）。"""
+    m = re.search(r"✦限时玩法\s*\n(.*?)(?:\n\s*\n|\Z)", text, re.S)
+    return re.findall(r"【([^】]+)】", m.group(1)) if m else []
 
 
 def activity_subitems(text: str) -> tuple[list[str], list[str], list[str]]:
@@ -403,7 +426,7 @@ def build(only_versions: set[str] | None = None):
             expected_a = up_by_version[idx - 3]
         a_name = expected_a if expected_a in reruns else (reruns[0] if reruns else "")
 
-        overview = find_pool_overview(dyns, banners, lo, hi) if banners else link
+        overview = (find_pool_overview(dyns, banners, lo, hi) if banners else "") or link
         pool_records.append({
             "开始日期": ds,
             "卡池类型": "限定UP",
@@ -437,6 +460,15 @@ def build(only_versions: set[str] | None = None):
             opt = pick_option(raw, GAME_OPTIONS)
             if opt and opt not in games:
                 games.append(opt)
+        # 开启预告里的「✦限时玩法」清单（部分玩法只在预告里出现）
+        for raw in preview_play_items(find_preview_dynamic(dyns, date)):
+            opt = pick_option(raw, GAME_OPTIONS)
+            if opt and opt not in games:
+                games.append(opt)
+                continue
+            opt = pick_option(raw, SUB_EVENT_OPTIONS)
+            if opt and opt not in subs:
+                subs.append(opt)
         if not signs:
             # 版本公告/说明里的签到信息兜底
             if "累计签到" in text or "签到活动" in text:

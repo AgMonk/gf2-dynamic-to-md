@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 01:02:37",
+  "generated_at": "2026-12-23 13:54:06",
   "attribute_style": {
     "物理": 9,
     "浊刻": 13,
@@ -118,6 +118,10 @@
       "attribute": "电导",
       "style": 23
     },
+    "江小爱": {
+      "attribute": "电导",
+      "style": 23
+    },
     "洛贝拉": {
       "attribute": "冷凝",
       "style": 14
@@ -189,6 +193,10 @@
     "芙铃": {
       "attribute": "酸蚀",
       "style": 25
+    },
+    "莉丝贝特": {
+      "attribute": "物理",
+      "style": 9
     },
     "莫辛纳甘": {
       "attribute": "电导",
