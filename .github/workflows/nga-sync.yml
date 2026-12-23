@@ -28,7 +28,7 @@ jobs:
 
       - name: NGA 同步卡池排期
         env:
-          NGA_COOKIE: ${{ secrets.ZHUI_FANG_HEI_HUA }}
+          NGA_COOKIE: ${{ secrets.NGA_COOKIE }}
         run: python scripts/nga_sync.py
 
       - name: 提交状态变更
