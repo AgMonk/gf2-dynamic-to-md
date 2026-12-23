@@ -43,7 +43,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from md2bbcode import md2bbscode  # noqa: E402
 
 LOCAL_PROXY_BASE = "http://127.0.0.1:20635/api"
 LOCAL_HEALTH_URL = "http://127.0.0.1:20635/__nga_health"
@@ -721,7 +720,12 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     try:
         md_text = _read_markdown(args.md)
-        content = md_text if args.raw else md2bbscode(md_text)
+        if args.raw:
+            content = md_text
+        else:
+            from md2bbcode import md2bbscode  # 仅 CLI 需要 Markdown 转换时导入
+
+            content = md2bbscode(md_text)
 
         base_url = resolve_base_url(args.base_url)
         cookies = load_cookies(args.cookies)
