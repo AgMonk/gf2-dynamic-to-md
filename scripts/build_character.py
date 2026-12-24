@@ -362,14 +362,14 @@ def build() -> dict:
                 r["poolType"] = d["poolType"]
                 r["endDate"] = expected_end(d["startDate"], d["poolType"])
                 corrected += 1
-                print(f"  [复核] {name}: {old_start} → {d['开始日期']}（公告确认）", flush=True)
+                print(f"  [复核] {name}: {old_start} → {d['startDate']}（公告确认）", flush=True)
                 # 从 by_name 移除，避免后续重复加入
                 by_name.pop(name, None)
             else:
                 r = d
                 r["endDate"] = expected_end(d["startDate"], d["poolType"])
                 added += 1
-                print(f"  [新增] {d['开始日期']} {d['卡池类型']} {','.join(d['卡池角色'])}", flush=True)
+                print(f"  [新增] {d['startDate']} {d['poolType']} {','.join(d['characters'])}", flush=True)
         merged.append(r)
 
     # 现有文件里有、但版本公告已推导不出、也未被复核的记录，原样保留
@@ -381,7 +381,7 @@ def build() -> dict:
             if not r.get("endDate"):
                 r["endDate"] = expected_end(r["startDate"], r["poolType"])
             merged.append(dict(r))
-            print(f"  [保留] {r['开始日期']} {r['卡池类型']} {','.join(r['卡池角色'])}（版本公告未覆盖）", flush=True)
+            print(f"  [保留] {r['startDate']} {r['poolType']} {','.join(r['characters'])}（版本公告未覆盖）", flush=True)
 
     # ------------------------------------------------------------------ #
     # 从动态/视频识别「未收录新角色」（动态/视频先于版本公告发出）
