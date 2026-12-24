@@ -70,6 +70,15 @@
       "previewVideo": "https://www.bilibili.com/video/BV1fW421N7LU"
     },
     {
+      "characters": [],
+      "startDate": "2024-02-29",
+      "endDate": "2024-03-21",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/903161623011655698",
+      "previewVideo": "https://www.bilibili.com/video/BV1fW421N7LU",
+      "characterPV": ""
+    },
+    {
       "characters": [
         "莫辛纳甘"
       ],
@@ -77,19 +86,8 @@
       "endDate": "2024-03-26",
       "poolType": "常驻UP",
       "bilibiliPost": "https://www.bilibili.com/opus/903870713495027763",
-      "previewVideo": "",
+      "previewVideo": "https://www.bilibili.com/video/BV1fW421N7LU",
       "characterPV": ""
-    },
-    {
-      "characters": [
-        "绛雨"
-      ],
-      "startDate": "2024-03-26",
-      "endDate": "2024-04-30",
-      "poolType": "限定UP",
-      "bilibiliPost": "https://www.bilibili.com/opus/910550246639009842",
-      "characterPV": "https://www.bilibili.com/video/BV1aj421o7jX",
-      "previewVideo": "https://www.bilibili.com/video/BV1jZ421t7GC"
     },
     {
       "characters": [
@@ -99,7 +97,7 @@
       "endDate": "2024-04-09",
       "poolType": "常驻UP",
       "bilibiliPost": "https://www.bilibili.com/opus/911292416975175684",
-      "previewVideo": "",
+      "previewVideo": "https://www.bilibili.com/video/BV1jZ421t7GC",
       "characterPV": ""
     },
     {

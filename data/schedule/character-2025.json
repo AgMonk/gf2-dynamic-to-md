@@ -1,7 +1,7 @@
 {
   "year": 2025,
-  "totalPools": 52,
-  "limitedUpCount": 16,
+  "totalPools": 54,
+  "limitedUpCount": 19,
   "records": [
     {
       "characters": [
@@ -100,6 +100,15 @@
       "poolType": "限定复刻B",
       "bilibiliPost": "https://www.bilibili.com/opus/1039687889505484817",
       "previewVideo": "",
+      "characterPV": ""
+    },
+    {
+      "characters": [],
+      "startDate": "2025-03-07",
+      "endDate": "2025-03-28",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1041190795171856387",
+      "previewVideo": "https://www.bilibili.com/video/BV1mC93YDEFi",
       "characterPV": ""
     },
     {
@@ -348,15 +357,24 @@
       "characterPV": ""
     },
     {
+      "characters": [],
+      "startDate": "2025-08-19",
+      "endDate": "2025-09-09",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/1102414274109636644",
+      "previewVideo": "https://www.bilibili.com/video/BV17LTezdENF",
+      "characterPV": ""
+    },
+    {
       "characters": [
         "绛雨"
       ],
       "startDate": "2025-08-26",
-      "endDate": "2025-09-09",
-      "poolType": "特别复刻",
-      "bilibiliPost": "https://www.bilibili.com/opus/1103166647149002759",
-      "previewVideo": "",
-      "characterPV": ""
+      "endDate": "2025-09-16",
+      "poolType": "限定UP",
+      "bilibiliPost": "https://www.bilibili.com/opus/910550246639009842",
+      "characterPV": "https://www.bilibili.com/video/BV1aj421o7jX",
+      "previewVideo": "https://www.bilibili.com/video/BV17SegzbEpF"
     },
     {
       "characters": [
