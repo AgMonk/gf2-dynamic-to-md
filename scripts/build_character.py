@@ -316,7 +316,12 @@ def derive_pools() -> list[dict]:
 
 def expected_end(start: str, ctype: str) -> str:
     base = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=TZ)
-    days = 42 if ctype == "自选UP" else 21
+    if ctype == "自选UP":
+        days = 42
+    elif ctype == "特别复刻":
+        days = 14
+    else:
+        days = 21
     return (base + timedelta(days=days)).strftime("%Y-%m-%d")
 
 
@@ -336,12 +341,14 @@ def build() -> dict:
     added = 0
     corrected = 0
 
-    # 先构建「角色名 -> 现有记录」索引，用于公告复核（匹配占位推断日期）
-    by_name: dict[str, dict] = {}
+    # 先构建「角色名 -> 现有记录列表」索引，用于匹配公告未到时建的占位记录。
+    # 绝不能用不同年份/不同类型的历史正式记录充当占位记录（例如 2024 绛雨被 2025 特别复刻覆盖）。
+    by_name: dict[str, list[dict]] = {}
     for key, r in existing.items():
         for n in r.get("characters", []):
-            by_name.setdefault(n, r)
+            by_name.setdefault(n, []).append(r)
 
+    consumed_keys: set[str] = set()
     for d in derived:
         key = rec_key(d["startDate"], d["poolType"], d["characters"])
         seen_keys.add(key)
@@ -351,20 +358,36 @@ def build() -> dict:
             if not r.get("endDate"):
                 r["endDate"] = expected_end(r["startDate"], r["poolType"])
         else:
-            # 新卡池：先看是否有同角色名的占位记录（之前按推断日期建的）
+            # 新卡池：先看是否有同角色名、同卡池类型且日期相近的占位记录
             name = d["characters"][0] if d["characters"] else ""
-            placeholder = by_name.get(name)
+            placeholder = None
+            for cand in by_name.get(name, []):
+                if cand.get("poolType") != d.get("poolType"):
+                    continue
+                old_start = cand.get("startDate", "")
+                if not old_start or not d.get("startDate"):
+                    continue
+                if old_start[:4] != d["startDate"][:4]:
+                    continue
+                try:
+                    gap = abs((datetime.strptime(d["startDate"], "%Y-%m-%d")
+                               - datetime.strptime(old_start, "%Y-%m-%d")).days)
+                except ValueError:
+                    continue
+                if gap <= 60:
+                    placeholder = cand
+                    break
             if placeholder:
                 # 复核：用公告真实日期替换推断日期，保留占位时已填的链接
                 r = dict(placeholder)
                 old_start = r["startDate"]
+                consumed_keys.add(rec_key(old_start, r.get("poolType", ""), r.get("characters", [])))
+                by_name[name] = [x for x in by_name[name] if x is not placeholder]
                 r["startDate"] = d["startDate"]
                 r["poolType"] = d["poolType"]
                 r["endDate"] = expected_end(d["startDate"], d["poolType"])
                 corrected += 1
                 print(f"  [复核] {name}: {old_start} → {d['startDate']}（公告确认）", flush=True)
-                # 从 by_name 移除，避免后续重复加入
-                by_name.pop(name, None)
             else:
                 r = d
                 r["endDate"] = expected_end(d["startDate"], d["poolType"])
@@ -372,16 +395,15 @@ def build() -> dict:
                 print(f"  [新增] {d['startDate']} {d['poolType']} {','.join(d['characters'])}", flush=True)
         merged.append(r)
 
-    # 现有文件里有、但版本公告已推导不出、也未被复核的记录，原样保留
+    # 现有文件里有、但版本公告已推导不出、也未被复核或占位替换的记录，原样保留
     for key, r in existing.items():
-        if key in seen_keys:
+        if key in seen_keys or key in consumed_keys:
             continue
-        name = r["characters"][0] if r["characters"] else ""
-        if name in by_name:
-            if not r.get("endDate"):
-                r["endDate"] = expected_end(r["startDate"], r["poolType"])
-            merged.append(dict(r))
-            print(f"  [保留] {r['startDate']} {r['poolType']} {','.join(r['characters'])}（版本公告未覆盖）", flush=True)
+        if not r.get("endDate"):
+            r = dict(r)
+            r["endDate"] = expected_end(r["startDate"], r["poolType"])
+        merged.append(dict(r))
+        print(f"  [保留] {r['startDate']} {r['poolType']} {','.join(r['characters'])}（版本公告未覆盖）", flush=True)
 
     # ------------------------------------------------------------------ #
     # 从动态/视频识别「未收录新角色」（动态/视频先于版本公告发出）
@@ -439,7 +461,8 @@ def build() -> dict:
         ctype = r["poolType"]
         names = r["characters"]
         name = names[0] if names else ""
-        is_up = ctype in ("限定UP", "常驻UP")
+        # 仅限定UP补齐活动预告/角色PV；常驻UP不能套用限定UP的版本活动PV匹配
+        is_up = ctype == "限定UP"
 
         if not is_up and not r.get("bilibiliPost") and name:
             link = find_rerun_dynamic(dyns, name, start)
@@ -449,7 +472,7 @@ def build() -> dict:
 
         if is_up:
             pv = find_preview(videos, start, preview_map)
-            if pv and r.get("previewVideo") != pv:
+            if pv and not r.get("previewVideo"):
                 r["previewVideo"] = pv
                 filled += 1
             if name and not r.get("characterPV"):

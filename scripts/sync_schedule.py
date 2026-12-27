@@ -390,15 +390,17 @@ def build(only_versions: set[str] | None = None):
     videos = load_videos()
     articles = version_articles()
 
-    # 预先求出每个版本的限定UP角色，用于复刻A规则
-    up_by_version: list[str] = []
+    # 预先求出每个版本的限定UP角色，用于复刻A规则。
+    # 只有确实包含新角色/定向采购UP的版本才算“有限定UP的版本”，
+    # 纯维护公告、自选采购、特别复刻不能计入，否则会把复刻A回溯算错。
+    limited_up_by_idx: list[str] = []
     for _, _, text in articles:
         banners = banner_characters(text)
-        if banners:
-            up_by_version.append(banners[0])
+        chars = new_characters(text)
+        if chars:
+            limited_up_by_idx.append(banners[0] if banners else chars[0])
         else:
-            chars = new_characters(text)
-            up_by_version.append(chars[0] if chars else "")
+            limited_up_by_idx.append("")
 
     pool_records, event_records = [], []
 
@@ -413,41 +415,60 @@ def build(only_versions: set[str] | None = None):
         link = source_link(text)
         up = new_characters(text)
         banners = banner_characters(text)
-        if banners:
+        special_reruns = banners if banners and not up else []
+        if banners and not special_reruns:
             up_name = banners[0]
             reruns = banners[1:]
         else:
-            up_name = up[0] if up else ""
+            up_name = "" if special_reruns else (up[0] if up else "")
             reruns = []
 
         # 复刻A固定为「往前数第3个有限定UP的版本」的限定UP角色；其余复刻为B
         expected_a = ""
-        if ds >= A_RULE_START and idx >= 3:
-            expected_a = up_by_version[idx - 3]
+        if ds >= A_RULE_START:
+            previous_limited = [n for n in limited_up_by_idx[:idx] if n]
+            if len(previous_limited) >= 3:
+                expected_a = previous_limited[-3]
         a_name = expected_a if expected_a in reruns else (reruns[0] if reruns else "")
 
-        overview = (find_pool_overview(dyns, banners, lo, hi) if banners else "") or link
-        pool_records.append({
-            "开始日期": ds,
-            "卡池类型": "限定UP",
-            "卡池角色": [up_name] if up_name else [],
-            "角色属性": attributes_of([up_name]) if up_name else [],
-            "B站动态": overview,
-            "预告视频": find_preview_video(videos, date),
-            "角色PV": find_char_pv(videos, up_name) if up_name else "",
-            "备注": "",
-        })
-        for name in reruns:
+        if special_reruns:
+            # 有定向采购但本期没有新角色：属于特别复刻/重制复刻，不能当限定UP
+            for name in special_reruns:
+                pool_records.append({
+                    "开始日期": ds,
+                    "卡池类型": "特别复刻",
+                    "卡池角色": [name],
+                    "角色属性": attributes_of([name]),
+                    "B站动态": find_rerun_link(dyns, name, lo, hi) or link,
+                    "预告视频": "",
+                    "角色PV": "",
+                    "备注": "",
+                })
+        elif up_name:
+            overview = (find_pool_overview(dyns, banners, lo, hi) if banners else "") or link
             pool_records.append({
                 "开始日期": ds,
-                "卡池类型": "限定复刻A" if name == a_name else "限定复刻B",
-                "卡池角色": [name],
-                "角色属性": attributes_of([name]),
-                "B站动态": find_rerun_link(dyns, name, lo, hi) or overview,
-                "预告视频": "",
-                "角色PV": "",
+                "卡池类型": "限定UP",
+                "卡池角色": [up_name],
+                "角色属性": attributes_of([up_name]),
+                "B站动态": overview,
+                "预告视频": find_preview_video(videos, date),
+                "角色PV": find_char_pv(videos, up_name),
                 "备注": "",
             })
+            for name in reruns:
+                pool_records.append({
+                    "开始日期": ds,
+                    "卡池类型": "限定复刻A" if name == a_name else "限定复刻B",
+                    "卡池角色": [name],
+                    "角色属性": attributes_of([name]),
+                    "B站动态": find_rerun_link(dyns, name, lo, hi) or overview,
+                    "预告视频": "",
+                    "角色PV": "",
+                    "备注": "",
+                })
+        # 无定向采购、无新角色的公告（纯停机维护、版本内更新、仅自选采购等）
+        # 不生成卡池记录；自选UP由年度 JSON 中的人工维护数据保留。
 
         # 活动排期
         act = activity_name(text)
