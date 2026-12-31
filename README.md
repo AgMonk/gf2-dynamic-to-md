@@ -60,7 +60,7 @@
 | --- | --- | --- |
 | [update-daily.yml](.github/workflows/update-daily.yml) | 北京时间每天 0:47 | 增量更新 动态 + 视频，随后生成卡池排期 JSON |
 | [update-article.yml](.github/workflows/update-article.yml) | 北京时间每周三 1:31 | 增量更新 专栏，随后生成卡池排期 JSON |
-| [nga-sync.yml](.github/workflows/nga-sync.yml) | update-daily 完成后 | 同步卡池排期到 NGA 主题（tid=48160245） |
+| [nga-sync.yml](.github/workflows/nga-sync.yml) | update-daily 完成后 | 同步卡池排期到 NGA 主题（tid=48203537） |
 
 三个 workflow 均支持 `workflow_dispatch` 手动触发；定时已错开整点，减少 GitHub 调度延迟。有数据变更时以 `github-actions[bot]` 自动提交推送，无变更则跳过提交。
 
