@@ -4,7 +4,7 @@
 规则：
   1. 每个年度文件对应一个楼层
   2. 最新年度文件输出在主楼，主楼头部有各楼层跳转链接
-  3. 产生新年度文件时，原最新年度文件新发一层楼
+  3. 产生新年度文件时，原最新年度（主楼 pid=0）自动新发一层楼，新年份占用主楼
   4. 年度文件转换结果与楼层不同时：发布30天内 → 编辑楼层（主楼不检查30天）
   5. 所有发帖/编辑操作间隔至少30秒
   6. 内容对比：从NGA读楼层实际BBCode → 规范化 → 与本地生成内容比较
@@ -123,6 +123,12 @@ def generate_subject(year: int) -> str:
     return f"{year}年度卡池排期"
 
 
+def generate_main_subject() -> str:
+    """主楼标题：编辑时间格式 yy-MM-dd HH:mm（北京时间）。"""
+    now = datetime.now(BEIJING).strftime("%y-%m-%d %H:%M")
+    return f"[图书馆] 卡池排期（{now} 更新）"
+
+
 def generate_body(year: int, data: dict, floors: dict, tid: int, is_latest: bool) -> str:
     records = data.get("records", [])
     total = data.get("totalPools", len(records))
@@ -169,6 +175,10 @@ def generate_body(year: int, data: dict, floors: dict, tid: int, is_latest: bool
     return "\n".join(lines)
 
 
+def save_state(state: dict) -> None:
+    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     tid = state["tid"]
@@ -198,6 +208,17 @@ def main():
         body = generate_body(year, data, state["floors"], tid, is_latest)
         floor = state["floors"].get(str(year))
 
+        # 原最新年度此前占用主楼（pid=0），出现更新年份后迁移为新回复楼层
+        if floor and int(floor.get("pid", 0) or 0) == 0 and not is_latest:
+            print(f"  {year}年: 原主楼年度迁移为新楼层", flush=True)
+            with spacer.write(f"{year}年 迁移新楼层"):
+                result = do_reply(client, tid, body, fid=fid)
+            state["floors"][str(year)] = {
+                "pid": result["pid"], "postedAt": datetime.now(BEIJING).strftime("%Y-%m-%d")
+            }
+            save_state(state)
+            continue
+
         if not floor:
             # 新楼层：直接发回复
             if is_latest:
@@ -206,10 +227,11 @@ def main():
                 final_body = generate_body(year, data, state["floors"], tid, True)
                 print(f"  {year}年: 编辑主楼（首次）", flush=True)
                 with spacer.write(f"{year}年 编辑主楼"):
-                    do_edit(client, tid, 0, final_body, fid=fid)
+                    do_edit(client, tid, 0, final_body, fid=fid, subject=generate_main_subject())
                 state["floors"][str(year)] = {
                     "pid": 0, "postedAt": datetime.now(BEIJING).strftime("%Y-%m-%d")
                 }
+                save_state(state)
             else:
                 print(f"  {year}年: 新发楼层", flush=True)
                 with spacer.write(f"{year}年 新发楼层"):
@@ -217,6 +239,7 @@ def main():
                 state["floors"][str(year)] = {
                     "pid": result["pid"], "postedAt": datetime.now(BEIJING).strftime("%Y-%m-%d")
                 }
+                save_state(state)
             continue
 
         # 已有楼层：从NGA读实际内容对比
@@ -239,7 +262,7 @@ def main():
             # 主楼：不检查30天窗口，随时可编辑
             print(f"  {year}年: 内容不一致，编辑主楼", flush=True)
             with spacer.write(f"{year}年 编辑主楼"):
-                do_edit(client, tid, 0, body, fid=fid)
+                do_edit(client, tid, 0, body, fid=fid, subject=generate_main_subject())
         else:
             # 普通楼层：检查30天窗口
             post_ts = floor_post_ts(row)
@@ -253,7 +276,7 @@ def main():
                 post_time = datetime.fromtimestamp(post_ts, BEIJING).strftime("%Y-%m-%d %H:%M") if post_ts > 0 else "未知"
                 print(f"  {year}年: 内容不一致但发布超过30天（{post_time}），跳过", flush=True)
 
-    STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_state(state)
     print("\n同步完成，状态已保存。", flush=True)
 
 
